@@ -1,16 +1,52 @@
-# React + Vite
+Financial Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Financial Dashboard is a full-stack expense management system designed with scalability, separation of concerns, and performance in mind. The application enables users to manage financial records efficiently while maintaining a clean and extensible architecture.
 
-Currently, two official plugins are available:
+Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The system provides structured expense tracking with pagination, filtering, and real-time state updates. It is designed to handle growing datasets without compromising performance or maintainability.
 
-## React Compiler
+Key Features
+	•	Create, update, and delete expenses
+	•	Server-side pagination for scalable data retrieval
+	•	Dynamic filtering support
+	•	Real-time UI updates after data mutations
+	•	Aggregated total expense tracking
+	•	Centralized loading and state management
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Frontend Architecture
 
-## Expanding the ESLint configuration
+The frontend is built using React with a modular, hook-driven architecture.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+A dedicated custom hook (useExpenses) encapsulates:
+	•	Data fetching logic
+	•	Pagination state
+	•	Filter synchronization
+	•	CRUD operations
+	•	Loading and total state handling
+
+This abstraction:
+	•	Separates UI from business logic
+	•	Improves reusability
+	•	Reduces component complexity
+	•	Makes the system easier to test and extend
+
+Data Flow Design
+	1.	UI components trigger actions (create, edit, delete, filter, paginate).
+	2.	The custom hook communicates with an API abstraction layer.
+	3.	The API layer interacts with backend endpoints.
+	4.	State updates are handled centrally and re-rendered efficiently.
+
+This pattern ensures predictable state transitions and avoids duplicated data-fetching logic across components.
+
+Scalability Considerations
+	•	Pagination prevents large dataset rendering on the client.
+	•	Filter keys are memoized to avoid unnecessary re-fetches.
+	•	API abstraction layer allows backend changes without modifying UI logic.
+	•	Re-fetch strategy ensures consistency after mutations.
+
+Tech Stack
+	•	React (Hooks-based architecture)
+	•	RESTful API integration
+	•	Modular frontend structure
+	•	State management using React Hooks
